@@ -57,7 +57,7 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "husky": "^9.1.7",
     "jiti": "2.7.0",
-    "jsonc-eslint-parser": "^3.3.0",
+    "jsonc-eslint-parser": "^3.3.1",
     "license-checker-rseidelsohn": "^5.0.1",
     "mcps-logger": "^1.0.0",
     "nodemon": "^3.1.14",
