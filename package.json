@@ -34,8 +34,8 @@
   },
   "devDependencies": {
     "@anthropic-ai/dxt": "^0.2.6",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@modelcontextprotocol/inspector": "2.17.0",
     "@nx/eslint": "23.3.3",
     "@nx/eslint-plugin": "23.3.3",
