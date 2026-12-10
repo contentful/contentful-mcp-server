@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { toJsonSchemaCompat } from '@modelcontextprotocol/sdk/server/zod-json-schema-compat.js';
 import { CreateComponentToolParams } from '../tools/exo/components/createComponent.js';
+import { UpsertComponentToolParams } from '../tools/exo/components/upsertComponent.js';
 import { CreateExperienceTemplateToolParams } from '../tools/exo/experience-templates/createExperienceTemplate.js';
+import { UpsertExperienceTemplateToolParams } from '../tools/exo/experience-templates/upsertExperienceTemplate.js';
 import {
   ContentPropertySchema,
   ExperienceContentBindingsSchema,
@@ -31,11 +33,13 @@ describe('ContentPropertySchema', () => {
   };
 
   it.each([
-    ['component', CreateComponentToolParams],
-    ['experience template', CreateExperienceTemplateToolParams],
-  ])('advises %s clients to use content bindings', (_entity, schema) => {
-    expect(JSON.stringify(toJsonSchemaCompat(schema))).toContain(
-      'Deprecated: do not set defaults on content properties. Use content bindings instead.',
+    ['create component', CreateComponentToolParams],
+    ['upsert component', UpsertComponentToolParams],
+    ['create experience template', CreateExperienceTemplateToolParams],
+    ['upsert experience template', UpsertExperienceTemplateToolParams],
+  ])('does not advertise content defaults for %s', (_tool, schema) => {
+    expect(JSON.stringify(toJsonSchemaCompat(schema))).not.toContain(
+      '"defaultValue"',
     );
   });
 
@@ -43,9 +47,9 @@ describe('ContentPropertySchema', () => {
     expect(ContentPropertySchema.parse(property)).toEqual(property);
   });
 
-  it('preserves legacy defaults supplied by existing clients', () => {
+  it('strips a legacy default supplied by a client', () => {
     const legacyProperty = { ...property, defaultValue: 'Example' };
-    expect(ContentPropertySchema.parse(legacyProperty)).toEqual(legacyProperty);
+    expect(ContentPropertySchema.parse(legacyProperty)).toEqual(property);
   });
 });
 
