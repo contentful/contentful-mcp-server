@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
+import { toJsonSchemaCompat } from '@modelcontextprotocol/sdk/server/zod-json-schema-compat.js';
+import { CreateComponentToolParams } from '../tools/exo/components/createComponent.js';
+import { UpsertComponentToolParams } from '../tools/exo/components/upsertComponent.js';
+import { CreateExperienceTemplateToolParams } from '../tools/exo/experience-templates/createExperienceTemplate.js';
+import { UpsertExperienceTemplateToolParams } from '../tools/exo/experience-templates/upsertExperienceTemplate.js';
 import {
+  ContentPropertySchema,
   ExperienceContentBindingsSchema,
   ExperienceSlotNodeSchema,
   InlineExperienceFragmentNodeSchema,
@@ -17,6 +23,37 @@ const sys = {
   linkType: 'Contentful:DataAssembly' as const,
   urn: 'crn:contentful:::experience:spaces/s/environments/e/dataAssemblies/d',
 };
+
+describe('ContentPropertySchema', () => {
+  const property = {
+    id: 'title',
+    name: 'Title',
+    type: 'String',
+    required: false,
+  };
+
+  it.each([
+    ['create component', CreateComponentToolParams],
+    ['upsert component', UpsertComponentToolParams],
+    ['create experience template', CreateExperienceTemplateToolParams],
+    ['upsert experience template', UpsertExperienceTemplateToolParams],
+  ])('does not advertise content defaults for %s', (_tool, schema) => {
+    expect(JSON.stringify(toJsonSchemaCompat(schema))).not.toContain(
+      '"defaultValue"',
+    );
+  });
+
+  it('accepts definitions without a default value', () => {
+    expect(ContentPropertySchema.parse(property)).toEqual(property);
+  });
+
+  it('uses the existing input parser behavior for unknown fields', () => {
+    const propertyWithUnknownField = { ...property, unknownField: 'ignored' };
+    expect(ContentPropertySchema.parse(propertyWithUnknownField)).toEqual(
+      property,
+    );
+  });
+});
 
 describe('ExperienceContentBindingsSchema', () => {
   it('accepts $literal-wrapped ResourceLinks unchanged', () => {

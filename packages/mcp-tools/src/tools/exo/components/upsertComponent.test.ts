@@ -62,6 +62,43 @@ describe('upsertComponent', () => {
     ]);
   });
 
+  it.each(['stored', 'supplied'])(
+    'preserves %s content properties and their additional fields',
+    async (source) => {
+      const contentProperties = [
+        {
+          id: 'title',
+          name: 'Title',
+          type: 'String' as const,
+          required: false,
+          customMetadata: { retained: true },
+        },
+        {
+          id: 'subtitle',
+          name: 'Subtitle',
+          type: 'String' as const,
+          required: false,
+        },
+      ];
+      mockComponentGet.mockResolvedValue({
+        ...mockComponent,
+        contentProperties: source === 'stored' ? contentProperties : [],
+      });
+      mockComponentUpsert.mockResolvedValue(mockComponent);
+
+      await upsertComponentTool(mockConfig)({
+        ...mockArgs,
+        version: 1,
+        name: 'Renamed',
+        ...(source === 'supplied' ? { contentProperties } : {}),
+      });
+
+      expect(mockComponentUpsert.mock.calls[0][1].contentProperties).toEqual(
+        contentProperties,
+      );
+    },
+  );
+
   it('preserves dataAssemblies from the existing component', async () => {
     const dataAssemblies = [
       { sys: { id: 'da-1', type: 'Link', linkType: 'DataAssembly' } },

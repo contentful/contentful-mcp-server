@@ -61,6 +61,43 @@ describe('upsertExperienceTemplate', () => {
     ]);
   });
 
+  it.each(['stored', 'supplied'])(
+    'preserves %s content properties and their additional fields',
+    async (source) => {
+      const contentProperties = [
+        {
+          id: 'title',
+          name: 'Title',
+          type: 'String' as const,
+          required: false,
+          customMetadata: { retained: true },
+        },
+        {
+          id: 'subtitle',
+          name: 'Subtitle',
+          type: 'String' as const,
+          required: false,
+        },
+      ];
+      mockExperienceTemplateGet.mockResolvedValue({
+        ...mockExperienceTemplate,
+        contentProperties: source === 'stored' ? contentProperties : [],
+      });
+      mockExperienceTemplateUpsert.mockResolvedValue(mockExperienceTemplate);
+
+      await upsertExperienceTemplateTool(mockConfig)({
+        ...mockArgs,
+        version: 1,
+        name: 'Renamed',
+        ...(source === 'supplied' ? { contentProperties } : {}),
+      });
+
+      expect(
+        mockExperienceTemplateUpsert.mock.calls[0][1].contentProperties,
+      ).toEqual(contentProperties);
+    },
+  );
+
   it('preserves dataAssemblies from the existing experience template', async () => {
     const dataAssemblies = [
       { sys: { id: 'da-1', type: 'Link', linkType: 'DataAssembly' } },
