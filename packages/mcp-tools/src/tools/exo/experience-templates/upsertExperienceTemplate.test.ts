@@ -61,21 +61,28 @@ describe('upsertExperienceTemplate', () => {
     ]);
   });
 
-  it.each([undefined, 'Legacy title'])(
-    'preserves content properties with a stored default of %s',
-    async (defaultValue) => {
+  it.each(['stored', 'supplied'])(
+    'omits defaults from %s content properties while preserving other fields',
+    async (source) => {
       const contentProperties = [
         {
           id: 'title',
           name: 'Title',
           type: 'String' as const,
           required: false,
-          ...(defaultValue === undefined ? {} : { defaultValue }),
+          defaultValue: 'Legacy title',
+          customMetadata: { retained: true },
+        },
+        {
+          id: 'subtitle',
+          name: 'Subtitle',
+          type: 'String' as const,
+          required: false,
         },
       ];
       mockExperienceTemplateGet.mockResolvedValue({
         ...mockExperienceTemplate,
-        contentProperties,
+        contentProperties: source === 'stored' ? contentProperties : [],
       });
       mockExperienceTemplateUpsert.mockResolvedValue(mockExperienceTemplate);
 
@@ -83,11 +90,22 @@ describe('upsertExperienceTemplate', () => {
         ...mockArgs,
         version: 1,
         name: 'Renamed',
+        ...(source === 'supplied' ? { contentProperties } : {}),
       });
 
       expect(
         mockExperienceTemplateUpsert.mock.calls[0][1].contentProperties,
-      ).toEqual(contentProperties);
+      ).toEqual([
+        {
+          id: 'title',
+          name: 'Title',
+          type: 'String',
+          required: false,
+          customMetadata: { retained: true },
+        },
+        contentProperties[1],
+      ]);
+      expect(contentProperties[0].defaultValue).toBe('Legacy title');
     },
   );
 

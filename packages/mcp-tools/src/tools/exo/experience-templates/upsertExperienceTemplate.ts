@@ -16,6 +16,7 @@ import {
   ExoMetadataSchema,
 } from '../../../types/exoSchemas.js';
 import type { ContentfulConfig } from '../../../config/types.js';
+import { stripContentPropertyDefaultValue } from '../stripContentPropertyDefaultValue.js';
 
 export const UpsertExperienceTemplateToolParams = BaseToolSchema.extend({
   experienceTemplateId: z
@@ -94,7 +95,9 @@ export function upsertExperienceTemplateTool(config: ContentfulConfig) {
       },
       name: args.name ?? current.name,
       description: args.description ?? current.description,
-      contentProperties: args.contentProperties ?? current.contentProperties,
+      contentProperties: (
+        args.contentProperties ?? current.contentProperties
+      ).map(stripContentPropertyDefaultValue),
       designProperties: args.designProperties ?? current.designProperties,
       ...((args.componentTree ?? current.componentTree)
         ? { componentTree: args.componentTree ?? current.componentTree }
