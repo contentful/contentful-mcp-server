@@ -47,9 +47,11 @@ describe('ContentPropertySchema', () => {
     expect(ContentPropertySchema.parse(property)).toEqual(property);
   });
 
-  it('strips a legacy default supplied by a client', () => {
-    const legacyProperty = { ...property, defaultValue: 'Example' };
-    expect(ContentPropertySchema.parse(legacyProperty)).toEqual(property);
+  it('uses the existing input parser behavior for unknown fields', () => {
+    const propertyWithUnknownField = { ...property, unknownField: 'ignored' };
+    expect(ContentPropertySchema.parse(propertyWithUnknownField)).toEqual(
+      property,
+    );
   });
 });
 

@@ -63,7 +63,7 @@ describe('upsertComponent', () => {
   });
 
   it.each(['stored', 'supplied'])(
-    'omits defaults from %s content properties while preserving other fields',
+    'preserves %s content properties and their additional fields',
     async (source) => {
       const contentProperties = [
         {
@@ -71,7 +71,6 @@ describe('upsertComponent', () => {
           name: 'Title',
           type: 'String' as const,
           required: false,
-          defaultValue: 'Legacy title',
           customMetadata: { retained: true },
         },
         {
@@ -94,17 +93,9 @@ describe('upsertComponent', () => {
         ...(source === 'supplied' ? { contentProperties } : {}),
       });
 
-      expect(mockComponentUpsert.mock.calls[0][1].contentProperties).toEqual([
-        {
-          id: 'title',
-          name: 'Title',
-          type: 'String',
-          required: false,
-          customMetadata: { retained: true },
-        },
-        contentProperties[1],
-      ]);
-      expect(contentProperties[0].defaultValue).toBe('Legacy title');
+      expect(mockComponentUpsert.mock.calls[0][1].contentProperties).toEqual(
+        contentProperties,
+      );
     },
   );
 

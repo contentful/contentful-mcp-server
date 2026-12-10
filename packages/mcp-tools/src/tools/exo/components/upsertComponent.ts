@@ -16,7 +16,6 @@ import {
   ExoMetadataSchema,
 } from '../../../types/exoSchemas.js';
 import type { ContentfulConfig } from '../../../config/types.js';
-import { stripContentPropertyDefaultValue } from '../stripContentPropertyDefaultValue.js';
 
 export const UpsertComponentToolParams = BaseToolSchema.extend({
   componentId: z.string().describe('The ID of the component to update'),
@@ -90,9 +89,7 @@ export function upsertComponentTool(config: ContentfulConfig) {
       },
       name: args.name ?? current.name,
       description: args.description ?? current.description,
-      contentProperties: (
-        args.contentProperties ?? current.contentProperties
-      ).map(stripContentPropertyDefaultValue),
+      contentProperties: args.contentProperties ?? current.contentProperties,
       designProperties: args.designProperties ?? current.designProperties,
       ...((args.componentTree ?? current.componentTree)
         ? { componentTree: args.componentTree ?? current.componentTree }
