@@ -61,6 +61,36 @@ describe('upsertExperienceTemplate', () => {
     ]);
   });
 
+  it.each([undefined, 'Legacy title'])(
+    'preserves content properties with a stored default of %s',
+    async (defaultValue) => {
+      const contentProperties = [
+        {
+          id: 'title',
+          name: 'Title',
+          type: 'String' as const,
+          required: false,
+          ...(defaultValue === undefined ? {} : { defaultValue }),
+        },
+      ];
+      mockExperienceTemplateGet.mockResolvedValue({
+        ...mockExperienceTemplate,
+        contentProperties,
+      });
+      mockExperienceTemplateUpsert.mockResolvedValue(mockExperienceTemplate);
+
+      await upsertExperienceTemplateTool(mockConfig)({
+        ...mockArgs,
+        version: 1,
+        name: 'Renamed',
+      });
+
+      expect(
+        mockExperienceTemplateUpsert.mock.calls[0][1].contentProperties,
+      ).toEqual(contentProperties);
+    },
+  );
+
   it('preserves dataAssemblies from the existing experience template', async () => {
     const dataAssemblies = [
       { sys: { id: 'da-1', type: 'Link', linkType: 'DataAssembly' } },

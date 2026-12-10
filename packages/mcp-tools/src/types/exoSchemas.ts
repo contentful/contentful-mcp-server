@@ -208,7 +208,12 @@ export const ContentPropertySchema = z.intersection(
     id: z.string().describe('Content property identifier'),
     name: z.string().describe('Human-readable name'),
     required: z.boolean().describe('Whether the property is required'),
-    defaultValue: z.unknown().optional().describe('Default value'),
+    defaultValue: z
+      .unknown()
+      .optional()
+      .describe(
+        'Deprecated: do not set defaults on content properties. Use content bindings instead. Existing values remain accepted for compatibility.',
+      ),
   }),
 ) satisfies z.ZodType<ComponentTypeContentProperty>;
 

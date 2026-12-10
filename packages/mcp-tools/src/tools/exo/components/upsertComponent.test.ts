@@ -62,6 +62,36 @@ describe('upsertComponent', () => {
     ]);
   });
 
+  it.each([undefined, 'Legacy title'])(
+    'preserves content properties with a stored default of %s',
+    async (defaultValue) => {
+      const contentProperties = [
+        {
+          id: 'title',
+          name: 'Title',
+          type: 'String' as const,
+          required: false,
+          ...(defaultValue === undefined ? {} : { defaultValue }),
+        },
+      ];
+      mockComponentGet.mockResolvedValue({
+        ...mockComponent,
+        contentProperties,
+      });
+      mockComponentUpsert.mockResolvedValue(mockComponent);
+
+      await upsertComponentTool(mockConfig)({
+        ...mockArgs,
+        version: 1,
+        name: 'Renamed',
+      });
+
+      expect(mockComponentUpsert.mock.calls[0][1].contentProperties).toEqual(
+        contentProperties,
+      );
+    },
+  );
+
   it('preserves dataAssemblies from the existing component', async () => {
     const dataAssemblies = [
       { sys: { id: 'da-1', type: 'Link', linkType: 'DataAssembly' } },
