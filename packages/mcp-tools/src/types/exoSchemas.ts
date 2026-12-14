@@ -45,9 +45,8 @@ export type ExperienceSlotNode = Distribute<
   NonNullable<ExperienceProps['slots']>[string][number]
 >;
 
-// DataTypeDefinition is the bare recursive type ComponentTypeContentProperty extends
-// (id/name/required/defaultValue are added on top) — recover it via the nested
-// Array/Record arms, which reference the bare type for `items`/`fields` values.
+// DataTypeDefinition is the bare recursive type ComponentTypeContentProperty extends.
+// Recover it via the nested Array/Record arms, which reference the bare type.
 export type DataTypeDefinition = Extract<
   ComponentTypeContentProperty,
   { type: 'Array' }
@@ -200,7 +199,6 @@ export const DataTypeDefinitionSchema: z.ZodType<DataTypeDefinition> = z.lazy(
 );
 
 // ── Content property ──────────────────────────────────────────────────────────
-// Matches CMA.js ComponentTypeContentProperty = DataTypeDefinition & {id, name, required, defaultValue?}
 
 export const ContentPropertySchema = z.intersection(
   DataTypeDefinitionSchema,
@@ -208,7 +206,6 @@ export const ContentPropertySchema = z.intersection(
     id: z.string().describe('Content property identifier'),
     name: z.string().describe('Human-readable name'),
     required: z.boolean().describe('Whether the property is required'),
-    defaultValue: z.unknown().optional().describe('Default value'),
   }),
 ) satisfies z.ZodType<ComponentTypeContentProperty>;
 
