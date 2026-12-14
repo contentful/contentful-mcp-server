@@ -1,3 +1,12 @@
+## 0.12.67 (2026-12-14)
+
+### 🩹 Fixes
+
+- **exo:** preserve content properties on upsert [SPA-6029] ([22b0845](https://github.com/contentful/contentful-mcp-server/commit/22b0845))
+- **exo:** omit content defaults on upsert [SPA-6029] ([7c166dd](https://github.com/contentful/contentful-mcp-server/commit/7c166dd))
+- **exo:** remove content property defaults [SPA-6029] ([223fb53](https://github.com/contentful/contentful-mcp-server/commit/223fb53))
+- **exo:** deprecate content property defaults [SPA-6029] ([0c7258d](https://github.com/contentful/contentful-mcp-server/commit/0c7258d))
+
 ## 0.12.66 (2026-12-14)
 
 ### 🩹 Fixes
