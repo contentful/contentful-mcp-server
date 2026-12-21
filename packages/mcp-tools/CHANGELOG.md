@@ -1,3 +1,9 @@
+## 0.12.71 (2026-12-21)
+
+### 🩹 Fixes
+
+- **deps:** update dependency contentful-import to ^10.6.6 ([#670](https://github.com/contentful/contentful-mcp-server/pull/670))
+
 ## 0.12.70 (2026-12-21)
 
 ### 🩹 Fixes
