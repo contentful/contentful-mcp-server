@@ -1,3 +1,9 @@
+## 1.24.14 (2026-12-21)
+
+### 🧱 Updated Dependencies
+
+- Updated mcp-tools to 0.12.70
+
 ## 1.24.13 (2026-12-21)
 
 ### 🧱 Updated Dependencies

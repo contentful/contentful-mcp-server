@@ -1,3 +1,9 @@
+## 0.12.70 (2026-12-21)
+
+### 🩹 Fixes
+
+- **deps:** update dependency @contentful/rich-text-types to ^17.3.0 ([#665](https://github.com/contentful/contentful-mcp-server/pull/665))
+
 ## 0.12.69 (2026-12-21)
 
 ### 🩹 Fixes
