@@ -1,3 +1,9 @@
+## 0.12.68 (2026-12-21)
+
+### 🩹 Fixes
+
+- **deps:** update dependency @modelcontextprotocol/sdk to ^1.32.3 ([#668](https://github.com/contentful/contentful-mcp-server/pull/668))
+
 ## 0.12.67 (2026-12-14)
 
 ### 🩹 Fixes
