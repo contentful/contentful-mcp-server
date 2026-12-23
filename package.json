@@ -64,7 +64,7 @@
     "nx": "23.3.3",
     "prettier": "^3.10.3",
     "pretty-quick": "^4.2.2",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "rollup": "^5.1.0",
     "swc-loader": "0.2.7",
     "ts-node": "^10.9.2",
