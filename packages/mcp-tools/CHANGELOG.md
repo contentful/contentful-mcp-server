@@ -1,3 +1,9 @@
+## 0.12.72 (2026-12-26)
+
+### 🩹 Fixes
+
+- **deps:** update dependency fast-xml-parser to ^5.12.2 ([#683](https://github.com/contentful/contentful-mcp-server/pull/683))
+
 ## 0.12.71 (2026-12-21)
 
 ### 🩹 Fixes
