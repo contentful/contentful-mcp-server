@@ -1,3 +1,9 @@
+## 0.12.73 (2027-01-02)
+
+### 🩹 Fixes
+
+- **deps:** update dependency contentful-export to ^8.5.3 ([#689](https://github.com/contentful/contentful-mcp-server/pull/689))
+
 ## 0.12.72 (2026-12-26)
 
 ### 🩹 Fixes
